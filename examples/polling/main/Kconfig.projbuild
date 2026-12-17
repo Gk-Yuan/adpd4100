@@ -1,0 +1,98 @@
+menu "ADPD4100 example"
+    config ADPD_EXAMPLE_IOVDD_MV
+        int "Sensor IOVDD in millivolts"
+        range 1700 3600
+        default 1800
+        help
+            Use the sensor-side supply voltage. Verify level shifting separately.
+    config ADPD_EXAMPLE_MOSI
+        int "MOSI GPIO"
+        default 11
+    config ADPD_EXAMPLE_MISO
+        int "MISO GPIO"
+        default 13
+    config ADPD_EXAMPLE_SCLK
+        int "SCLK GPIO"
+        default 12
+    config ADPD_EXAMPLE_CS
+        int "CS GPIO"
+        default 10
+    config ADPD_EXAMPLE_RATE
+        int "Nominal sample rate per pair in Hz"
+        range 1 2000
+        default 1000
+        help
+            Check the measured rate and overflow counter on your board.
+    config ADPD_EXAMPLE_PULSES
+        int "Pulses per slot"
+        range 1 8
+        default 4
+    menu "Slot A"
+        config ADPD_EXAMPLE_A_INPUT
+            int "Photodiode input number (IN1 through IN8)"
+            range 1 8
+            default 1
+        config ADPD_EXAMPLE_A_LED
+            int "LED output (0=1A, 1=1B, 2=2A, 3=2B, 4=3A, 5=3B, 6=4A, 7=4B)"
+            range 0 7
+            default 0
+        config ADPD_EXAMPLE_A_CODE
+            int "Current code (0 disables the LED)"
+            range 0 127
+            default 0
+            help
+                Check your board and LED limits before enabling.
+                This setting is a raw register code, not milliamps.
+    endmenu
+    menu "Slot B"
+        config ADPD_EXAMPLE_B_INPUT
+            int "Photodiode input number (IN1 through IN8)"
+            range 1 8
+            default 2
+        config ADPD_EXAMPLE_B_LED
+            int "LED output (0=1A, 1=1B, 2=2A, 3=2B, 4=3A, 5=3B, 6=4A, 7=4B)"
+            range 0 7
+            default 2
+        config ADPD_EXAMPLE_B_CODE
+            int "Current code (0 disables the LED)"
+            range 0 127
+            default 0
+            help
+                Check your board and LED limits before enabling.
+                This setting is a raw register code, not milliamps.
+    endmenu
+    menu "Slot C"
+        config ADPD_EXAMPLE_C_INPUT
+            int "Photodiode input number (IN1 through IN8)"
+            range 1 8
+            default 3
+        config ADPD_EXAMPLE_C_LED
+            int "LED output (0=1A, 1=1B, 2=2A, 3=2B, 4=3A, 5=3B, 6=4A, 7=4B)"
+            range 0 7
+            default 4
+        config ADPD_EXAMPLE_C_CODE
+            int "Current code (0 disables the LED)"
+            range 0 127
+            default 0
+            help
+                Check your board and LED limits before enabling.
+                This setting is a raw register code, not milliamps.
+    endmenu
+    menu "Slot D"
+        config ADPD_EXAMPLE_D_INPUT
+            int "Photodiode input number (IN1 through IN8)"
+            range 1 8
+            default 4
+        config ADPD_EXAMPLE_D_LED
+            int "LED output (0=1A, 1=1B, 2=2A, 3=2B, 4=3A, 5=3B, 6=4A, 7=4B)"
+            range 0 7
+            default 6
+        config ADPD_EXAMPLE_D_CODE
+            int "Current code (0 disables the LED)"
+            range 0 127
+            default 0
+            help
+                Check your board and LED limits before enabling.
+                This setting is a raw register code, not milliamps.
+    endmenu
+endmenu
